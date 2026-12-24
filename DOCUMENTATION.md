@@ -131,7 +131,8 @@ Creates a new instance of `Bloggify`.
      install `bloggify-sequelize` and `pg-hstore` as well.
 
   -  `db_options` (Object): Additional options to be passed to the
-     database plugin (`bloggify-sequelize` or `bloggify-mongoose`).
+     database plugin (`bloggify-sequelize` or `bloggify-mongoose`). They are
+     combined with the fields parsed from `db_uri`, which take precedence.
   - `server` (Object) Server ([`lien`](https://github.com/lienjs/lien)) related settings.
     - `port` (Boolean): The server's port (default: `process.env.PORT || 8080`).
     - `host` (Boolean): The server's host (default: `null`).

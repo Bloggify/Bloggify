@@ -160,6 +160,23 @@ Below are the fields you can configure in the `bloggify.js` (or `bloggify.json`)
 
   -  `db_options` (Object): Additional options to be passed to the
      database plugin (`bloggify-sequelize` or `bloggify-mongoose`).
+
+     These are combined with the fields parsed from `db_uri`. The URI fields
+     (dialect, host, user, database and so on) take precedence. Top-level
+     options such as `pool` or `define` replace the Bloggify defaults as a
+     whole; they are not merged deeply.
+
+     Example:
+
+     ```js
+     {
+         db_options: {
+             pool: { max: 20, min: 0, idle: 10000 },
+             dialectOptions: { connectTimeout: 5000 }
+         }
+     }
+     ```
+
   - `server` (Object) Server ([`lien`](https://github.com/lienjs/lien)) related settings.
     - `port` (Boolean): The server's port (default: `process.env.PORT || 8080`).
     - `host` (Boolean): The server's host (default: `null`).
